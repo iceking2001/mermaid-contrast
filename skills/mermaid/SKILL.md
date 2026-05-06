@@ -116,6 +116,24 @@ D[(Database)]            %% Cylinder for databases/storage
 
 ## Subgraph Styling
 
+`SUBGRAPH_COLOR` should be a brighter shade of the same colour family as the Fill (Dark) and Stroke (Light), ideally matching the Tailwind 500 shade level.
+
+| SubGraph | Result |
+|----------|--------|
+| `#6b7280` | Grey |
+| `#8b5cf6` | Purple |
+| `#3b82f6` | Blue |
+| `#f97316` | Orange |
+| `#22c55e` | Green |
+| `#ef4444` | Red |
+| `#14b8a6` | Teal |
+
+These are just examples. Use whatever colours suit your diagram — the principle is what matters.
+
+```mermaid
+style MySubgraph fill:none,stroke:#SUBGRAPH_COLOR,stroke-width:2px,stroke-dasharray:5 5,color:#SUBGRAPH_COLOR
+```
+
 ### Wrong — Coloured fills break in dark mode
 ```mermaid
 style MySubgraph fill:#f0f9ff,stroke:#3182ce
@@ -221,6 +239,6 @@ Invoke this skill when creating:
 ## GitHub-Specific Notes
 
 1. **No Font Awesome** — GitHub's Mermaid renderer doesn't support FA icons
-2. **No HTML** — Can't use `<br>` or other HTML in node labels
+2. **HTML breaks** — Always use `<br>` in node labels
 3. **Quote labels with spaces** — `subgraph X["Label"]` not `subgraph X [Label]`
 4. **Test locally** — Use [mermaid.live](https://mermaid.live) to preview before committing
